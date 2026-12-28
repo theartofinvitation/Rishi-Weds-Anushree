@@ -277,6 +277,31 @@ body.flying .hero .hj{visibility:hidden}
 .venue1 .m{display:flex;align-items:flex-start;gap:7px;font-size:16px;color:var(--ink)}
 .venue1 .m svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--maroon)}
 .venue1 .pill{min-height:40px;padding:6px 16px;font-size:14px;margin-top:10px}
+.vmsg{position:relative;max-width:360px;margin:34px auto 0;padding:26px 20px 18px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#fbf5e9 0%,#f3e8d2 75%);border:1px solid var(--brass);border-radius:22px;box-shadow:0 0 0 5px var(--paper),0 0 0 6px #a8844f88,0 12px 28px #4a342824}
+.vmsg::before,.vmsg::after{content:"❁";position:absolute;top:10px;color:var(--brass);font-size:15px}.vmsg::before{left:14px}.vmsg::after{right:14px}
+.vk{font-family:"Cormorant Garamond",serif;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--brass)}
+.vk [data-l=hi]{font-size:14px}
+.vt{margin-top:4px;font-weight:400;color:var(--maroon);font-family:"Great Vibes",cursive;font-size:38px;line-height:1.15}
+.vt [data-l=hi]{font-family:"Yatra One","Tiro Devanagari Hindi",serif;font-size:28px;line-height:1.4}
+.vs{font-style:italic;color:var(--mute);font-size:15px;margin-top:2px}
+.vs [data-l=hi]{font-style:normal;font-family:"Tiro Devanagari Hindi",serif}
+.vp{display:flex;align-items:center;gap:14px;margin-top:16px;padding:10px 14px 10px 10px;background:#fffaf0aa;border:1px solid #a8844f55;border-radius:999px}
+.vbtn{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,#8c2f3c,#6d1f2c);box-shadow:0 6px 16px #6d1f2c44,inset 0 1px 0 #ffffff33;position:relative}
+.vbtn svg{width:24px;height:24px;fill:#fbefe6;grid-area:1/1}
+.vbtn .pa{display:none}.vmsg.on .vbtn .pa{display:block}.vmsg.on .vbtn .pl{display:none}
+.vmsg:not(.on):not(.played) .vbtn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #8c2f3c66;animation:vring 1.8s ease-out infinite}
+@keyframes vring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.vw{flex:1;min-width:0}
+.vbars{display:flex;align-items:center;gap:3px;height:30px;cursor:pointer}
+.vbars i{flex:1;height:calc(var(--h)*1%);min-height:3px;border-radius:2px;background:#a8844f66;transition:background .2s}
+.vbars i.f{background:var(--maroon)}
+.vmsg.on .vbars i.f:last-of-type{animation:none}
+.vmsg.on .vbars i{animation:vb 1s ease-in-out infinite alternate}
+.vmsg.on .vbars i:nth-child(3n){animation-delay:.2s}.vmsg.on .vbars i:nth-child(3n+1){animation-delay:.45s}
+@keyframes vb{to{transform:scaleY(.55)}}
+.vtime{display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:13px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.vhint{font-size:12.5px;color:var(--mute);margin-top:10px;transition:opacity .3s}
+.vmsg.on .vhint,.vmsg.played .vhint{opacity:0}
 .cel .diya{width:min(30vw,130px);margin:30px auto 0}
 /* day slider */
 .dtabs{display:flex;justify-content:center;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
@@ -304,6 +329,17 @@ body.flying .hero .hj{visibility:hidden}
  <div class="snav"><button class="arr" id="sp" type="button" aria-label="Previous day">‹</button><div class="dots" id="dots"></div><button class="arr" id="sn" type="button" aria-label="Next day">›</button></div>
  <p class="swipe"><span data-l="hi">← हर दिन के लिए स्वाइप करें →</span><span data-l="en">← swipe for each day →</span></p>
  <div id="bnote"></div>
+ <div class="vmsg rv" id="vmsg">
+  <p class="vk"><span data-l="hi">॥ आत्मीय निमंत्रण ॥</span><span data-l="en">A heartfelt invitation</span></p>
+  <h3 class="vt"><span data-l="hi">स्नेह भरा संदेश</span><span data-l="en">A message with love</span></h3>
+  <p class="vs"><span data-l="hi">माता-पिता की ओर से आपके लिए</span><span data-l="en">from the parents, just for you</span></p>
+  <div class="vp">
+   <button type="button" class="vbtn" id="vbtn" aria-label="Play the message"><svg viewBox="0 0 24 24" class="pl"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" class="pa"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+   <div class="vw"><div class="vbars" id="vbars"><i style="--h:30"></i><i style="--h:55"></i><i style="--h:80"></i><i style="--h:45"></i><i style="--h:95"></i><i style="--h:60"></i><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:50"></i><i style="--h:75"></i><i style="--h:40"></i><i style="--h:85"></i><i style="--h:55"></i><i style="--h:30"></i><i style="--h:65"></i><i style="--h:90"></i><i style="--h:45"></i><i style="--h:70"></i><i style="--h:35"></i><i style="--h:60"></i><i style="--h:80"></i><i style="--h:40"></i><i style="--h:55"></i></div><div class="vtime"><span id="vcur">0:00</span><span id="vdur">0:35</span></div></div>
+  </div>
+  <p class="vhint"><span data-l="hi">🎧 सुनने के लिए स्पर्श करें</span><span data-l="en">🎧 Tap to listen</span></p>
+  <audio id="vaudio" src="message.mp3" preload="metadata" playsinline></audio>
+ </div>
  <img class="diya rv" src="diya.webp" alt="A lit brass deepam with marigolds">
 </section>
 
@@ -552,6 +588,16 @@ const song=$('#song'),mb=$('#music');
 function setUI(on){mb.classList.toggle('playing',on);mb.setAttribute('aria-pressed',on);mb.setAttribute('aria-label',on?'Pause music':'Play music')}
 mb.addEventListener('click',()=>{if(song.paused){song.volume=.75;const p=song.play();if(p&&p.catch)p.catch(()=>setUI(false));setUI(true)}else{song.pause();setUI(false)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused){song.pause();setUI(false)}});
+/* parents' voice message: pauses the song while it plays, resumes after */
+{const box=$('#vmsg'),a=$('#vaudio'),b=$('#vbtn'),bars=[...document.querySelectorAll('#vbars i')],f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');let resume=false;
+ a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration))$('#vdur').textContent=f(a.duration)});
+ a.addEventListener('timeupdate',()=>{const p=a.duration?a.currentTime/a.duration:0;$('#vcur').textContent=f(a.currentTime);bars.forEach((e,i)=>e.classList.toggle('f',i/bars.length<p))});
+ function stop(){box.classList.remove('on');b.setAttribute('aria-label','Play the message');if(resume){resume=false;song.volume=.75;const p=song.play();if(p&&p.catch)p.catch(()=>{});setUI(true)}}
+ a.addEventListener('pause',stop);a.addEventListener('ended',()=>{a.currentTime=0;bars.forEach(e=>e.classList.remove('f'));$('#vcur').textContent='0:00';stop()});
+ b.addEventListener('click',()=>{if(a.paused){if(!song.paused){resume=true;song.pause();setUI(false)}box.classList.add('on','played');b.setAttribute('aria-label','Pause the message');const p=a.play();if(p&&p.catch)p.catch(stop)}else a.pause()});
+ $('#vbars').addEventListener('click',e=>{if(!a.duration)return;const r=e.currentTarget.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;if(a.paused)b.click()});
+ mb.addEventListener('click',()=>{if(!a.paused){resume=false;a.pause()}});}
+
 
 /* sparkles drifting over everything, like dust in light */
 const cv=$('#sparkle'),cx=cv.getContext('2d');let W,H,P=[];const dpr=Math.min(2,devicePixelRatio||1);
